@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buga-Agro Market | Fresh & Frozen Produce</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Buga-Agro Market</h1>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><button id="cart-btn">🛒 Cart (<span id="cart-count">0</span>)</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="hero">
+            <h2>Farm Fresh to Your Table</h2>
+            <p>Quality processed chicken, frozen meat, and premium Garri delivered to you.</p>
+            <a href="#products" class="btn primary">Shop Now</a>
+        </section>
+
+        <section id="products">
+            <h2>Our Products</h2>
+            <div class="product-grid" id="product-list"></div>
+        </section>
+        
+        <section id="about">
+            <h2>About Buga-Agro Market</h2>
+            <p>At Buga-Agro Market, we are more than just a supplier of fresh and frozen produce – we are your trusted partner in bringing farm-fresh quality directly to your table. Established with a vision to bridge the gap between local farmers and consumers, we specialize in processing and delivering premium chicken, frozen meat, and authentic Nigerian Garri.</p>
+            
+            <p>Our commitment to excellence begins at the source. We work closely with local farmers and trusted suppliers to ensure that every product meets the highest standards of quality, hygiene, and freshness. Our state-of-the-art processing facilities maintain strict food safety protocols, guaranteeing that every item you receive is safe, nutritious, and delicious.</p>
+            
+            <p>We understand the importance of convenience in today's fast-paced world. That's why we've made it our mission to provide easy access to high-quality agricultural products through our efficient delivery system. Whether you're a family looking for everyday essentials or a business seeking reliable bulk supplies, Buga-Agro Market has you covered.</p>
+            
+            <p>Supporting local farming communities is at the heart of what we do. By choosing Buga-Agro Market, you're not just getting superior products – you're contributing to sustainable agriculture and helping local farmers thrive. Join us in our journey to promote healthy eating, support local agriculture, and deliver excellence with every order.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Buga-Agro Market. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3>🛒 Your Cart</h3>
+            <ul id="cart-items"></ul>
+            <p class="cart-total">Total: $<span id="cart-total-price">0.00</span></p>
+            <button class="btn primary checkout-btn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
