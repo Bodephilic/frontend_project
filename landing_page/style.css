@@ -1,0 +1,463 @@
+/* --- GLOBAL RESET AND TYPOGRAPHY (ASOS Standard) --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif; /* Using a clean, standard sans-serif font like ASOS */
+    color: #333;
+    line-height: 1.5;
+    background-color: white; /* Clean white background dominates */
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.2s;
+}
+
+/* --- HEADER AND NAVIGATION --- */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 5%;
+    border-bottom: 1px solid #eee; /* Light divider line */
+    background-color: white;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    color: #222;
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.main-nav a {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    padding: 5px 0;
+}
+
+.main-nav a:hover {
+    color: #ff5722; /* High-contrast accent color (similar to ASOS's sale red/orange) */
+}
+
+.utility-icons a {
+    margin-left: 15px;
+    font-size: 1.2rem;
+    color: #555;
+}
+
+/* --- HERO SECTION STYLING (Full-width, Dominant) --- */
+.hero-section {
+    position: relative;
+    height: 85vh; /* Large, but leaves room for the header */
+    display: flex;
+    align-items: flex-end; /* Text sits low, typical of promotional banners */
+    justify-content: flex-start;
+    overflow: hidden;
+    padding: 5%;
+}
+
+.hero-background-media {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    text-align: left; /* Aligned left for punchiness */
+    color: white;
+    padding: 30px;
+    background: rgba(0, 0, 0, 0.45); /* Darker overlay for extreme readability */
+    max-width: 500px;
+    border-radius: 4px;
+}
+
+.hero-headline {
+    font-size: 3.5rem;
+    font-weight: 900;
+    margin-bottom: 5px;
+    line-height: 1.1;
+}
+
+.hero-subheadline {
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+}
+
+.trust-bar {
+    margin-top: 15px;
+    font-size: 0.8rem;
+    opacity: 0.9;
+}
+
+/* --- PRIMARY & SECONDARY CTA BUTTONS --- */
+.cta-primary {
+    background-color: #ff5722; /* High-contrast Orange/Red accent */
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    text-transform: uppercase;
+}
+
+.cta-primary:hover {
+    background-color: #e64a19;
+}
+
+.cta-secondary {
+    background: white; /* Invert secondary button for clear visual contrast */
+    border: 2px solid #222; 
+    color: #222;
+    padding: 8px 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 3px;
+    transition: all 0.2s;
+}
+
+.cta-secondary:hover {
+    background: #f0f0f0;
+}
+
+/* --- PRODUCT DISCOVERY & UGC SECTION STYLES (High Density Grid) --- */
+.discovery-section, .ugc-section {
+    padding: 50px 5%; /* Reduced padding for tighter layout */
+    text-align: center;
+    background-color: white;
+}
+
+.section-title {
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+    font-weight: 700;
+    color: #222;
+    text-transform: uppercase;
+}
+
+/* ASOS-style grid: Simple, uniform, and responsive */
+.collection-grid, .ugc-grid {
+    display: grid;
+    /* 4 columns on desktop, adapts to 2 on mobile */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    gap: 10px; /* Reduced gap for visual density */
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.collection-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0; /* Sharp corners for a clean, bold look */
+    box-shadow: none; /* Rely on image borders/separation, not shadows */
+    min-height: 400px;
+    background-color: #f8f8f8; /* Ensures color if image fails */
+}
+
+/* The asymmetrical grid is removed for this standard ASOS style */
+.collection-card:first-child {
+    grid-row: auto; 
+}
+
+
+/* Overlay for Text is cleaner and simpler */
+.card-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 15px 20px;
+    background: white; /* White footer for contrast */
+    color: #222;
+    text-align: left;
+    transform: translateY(0);
+    transition: transform 0.3s;
+}
+
+.overlay-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+/* UGC specific styles are simplified to fit the grid */
+.ugc-item {
+    aspect-ratio: 1 / 1; 
+    border: 1px solid #eee; /* Subtle borders to define the image blocks */
+}
+
+/* Modal and other styles follow standard conventions */
+.hidden { display: none !important; }
+
+/* --- Media Queries for Responsiveness --- */
+@media (max-width: 768px) {
+    .main-nav {
+        display: none; /* Hide main nav links on small screens */
+    }
+    .hero-section {
+        height: 70vh;
+    }
+    .hero-headline {
+        font-size: 2.5rem;
+    }
+}/* --- GLOBAL RESET & TYPOGRAPHY --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: #333;
+    line-height: 1.5;
+    background-color: white;
+}
+
+a { text-decoration: none; color: inherit; transition: color 0.2s; }
+.content-container { max-width: 1400px; margin: 0 auto; padding: 0 3%; }
+
+h1, h2, h3 { color: #111; font-weight: 700; }
+.section-heading { 
+    font-size: 1.8rem; 
+    text-align: center; 
+    margin-bottom: 40px; 
+    text-transform: uppercase; 
+    letter-spacing: 1px;
+}
+.view-all-link { float: right; margin-top: -60px; font-weight: 500; color: #555; }
+.sale-link { color: #ff5722; font-weight: 700; }
+
+/* --- CTA STYLES --- */
+.cta-primary {
+    background-color: #111; 
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    display: inline-block;
+}
+.cta-primary:hover { background-color: #555; }
+.cta-tertiary { 
+    background-color: white; 
+    color: #111; 
+    padding: 8px 15px; 
+    font-weight: 600; 
+    border-radius: 3px; 
+    transition: background-color 0.2s;
+}
+.cta-tertiary:hover { background-color: #eee; }
+
+/* --- ANNOUNCEMENT BAR --- */
+#announcement-bar {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 8px 0;
+    font-size: 0.8rem;
+    position: sticky;
+    top: 0;
+    z-index: 60;
+}
+
+/* --- HEADER & NAVIGATION --- */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 3%;
+    background-color: white;
+    border-bottom: 1px solid #eee;
+}
+.logo { font-size: 2rem; font-weight: 900; }
+.main-nav { margin-left: 5%; }
+.nav-list { list-style: none; display: flex; gap: 30px; }
+.nav-item a { font-weight: 500; text-transform: uppercase; font-size: 0.85rem; padding: 5px 0; }
+.utility-icons { display: flex; align-items: center; gap: 15px; }
+.cart-count { 
+    background: #ff5722; color: white; border-radius: 50%; padding: 0 5px; 
+    font-size: 0.7rem; position: relative; top: -5px; left: -5px;
+}
+.mobile-menu-btn { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; }
+
+/* MEGA MENU STYLES (Simple implementation for structure) */
+.has-submenu { position: relative; }
+.mega-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100vw;
+    background: white;
+    border-top: 1px solid #eee;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    z-index: 40;
+}
+.has-submenu:hover .mega-menu { display: flex; }
+/* (Detailed mega menu layout CSS would go here) */
+
+/* --- HERO SECTION (Carousel) --- */
+.hero-section { position: relative; height: 90vh; overflow: hidden; }
+.carousel-track { display: flex; width: 300%; height: 100%; transition: transform 0.5s ease-in-out; }
+.carousel-slide { 
+    width: calc(100% / 3); 
+    height: 100%; 
+    background-size: cover; 
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+.slide-content { 
+    position: relative; z-index: 2; color: white; 
+    background: rgba(0, 0, 0, 0.3); padding: 30px 40px; 
+    border-radius: 5px;
+}
+.hero-headline { font-size: 4rem; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 2px; }
+.hero-subheadline { font-size: 1.2rem; margin-bottom: 30px; }
+.carousel-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 20; background: none; border: none; color: white; font-size: 3rem; cursor: pointer; padding: 10px; opacity: 0.7; }
+.carousel-nav.prev { left: 3%; }
+.carousel-nav.next { right: 3%; }
+.carousel-indicators { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 20; display: flex; gap: 8px; }
+.indicator { width: 10px; height: 10px; background: rgba(255, 255, 255, 0.5); border-radius: 50%; cursor: pointer; }
+.indicator.active { background: white; }
+
+/* --- BRAND SHOWCASE --- */
+.brand-showcase-section { padding: 60px 0; }
+.brand-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    padding: 0 5%;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+}
+.brand-logo-card { padding: 20px; display: flex; align-items: center; justify-content: center; opacity: 0.7; transition: opacity 0.3s; }
+.brand-logo-card:hover { opacity: 1; }
+.brand-logo-card img { max-width: 100px; height: auto; }
+
+/* --- SHOP BY VISUAL CATEGORY --- */
+.category-showcase-section { padding: 60px 0; }
+.category-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr; /* Example Asymmetrical Grid */
+    gap: 20px;
+}
+.category-card {
+    height: 400px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    padding: 20px;
+    transition: transform 0.3s;
+}
+.category-card:hover { transform: translateY(-5px); }
+.category-card::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.3); transition: background 0.3s; }
+.category-card:hover::after { background: rgba(0, 0, 0, 0.45); }
+.category-title { font-size: 2rem; color: white; position: relative; z-index: 10; margin-bottom: 10px; }
+.cta-tertiary { position: relative; z-index: 10; }
+
+/* --- PRODUCT CAROUSEL --- */
+.product-carousel-section { padding: 60px 0; }
+.product-carousel { display: flex; overflow-x: scroll; scroll-snap-type: x mandatory; padding-bottom: 20px; gap: 20px; }
+.product-carousel::-webkit-scrollbar { display: none; } /* Hide scrollbar */
+.product-card { 
+    flex: 0 0 280px; 
+    scroll-snap-align: start; 
+    text-align: left;
+    transition: box-shadow 0.3s;
+}
+.product-card:hover { box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); }
+.product-image-wrapper { position: relative; overflow: hidden; margin-bottom: 10px; background: #f9f9f9; }
+.product-image { width: 100%; height: auto; display: block; }
+/* Hover Image Effect */
+.hover-image-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.4s; }
+.product-card:hover .hover-image-overlay { opacity: 1; }
+.hover-image { width: 100%; height: 100%; object-fit: cover; }
+.product-badge { position: absolute; top: 10px; left: 10px; background: #ff5722; color: white; padding: 4px 8px; font-size: 0.7rem; font-weight: 700; }
+.product-brand { font-size: 0.8rem; color: #555; text-transform: uppercase; }
+.product-title { font-size: 1rem; margin: 5px 0; font-weight: 400; }
+.product-price { font-weight: 600; font-size: 1.1rem; }
+.original-price { color: #888; text-decoration: line-through; margin-left: 8px; font-weight: 400; font-size: 0.9rem; }
+.sale-price { color: #ff5722; }
+.add-to-cart-btn { background: #111; color: white; width: 100%; padding: 10px 0; margin-top: 10px; border: none; cursor: pointer; opacity: 0; transition: opacity 0.3s; }
+.product-card:hover .add-to-cart-btn { opacity: 1; }
+
+
+/* --- FOOTER --- */
+.main-footer { background-color: #111; color: white; padding-top: 50px; }
+.footer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; text-align: left; }
+.footer-column h4 { color: white; margin-bottom: 15px; font-weight: 600; text-transform: uppercase; font-size: 1rem; }
+.footer-column ul { list-style: none; }
+.footer-column li a { display: block; margin-bottom: 8px; font-size: 0.9rem; color: #ccc; }
+.footer-column li a:hover { color: white; }
+.newsletter-form input { padding: 10px; width: 100%; margin-bottom: 10px; border: none; }
+.newsletter-form button { width: 100%; background: #ff5722; color: white; border-radius: 0; }
+.social-links a { margin-right: 15px; font-size: 1.2rem; color: #ccc; }
+.payment-icons { font-size: 1.5rem; margin-top: 10px; }
+.currency-selector { padding: 5px; margin-top: 10px; }
+.footer-bottom { border-top: 1px solid #333; padding: 20px 0; margin-top: 40px; text-align: center; font-size: 0.8rem; color: #777; }
+
+/* --- QUICK VIEW MODAL --- */
+.modal-backdrop {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+    background-color: rgba(0, 0, 0, 0.8); display: none; 
+    justify-content: center; align-items: center; z-index: 1000;
+}
+.modal-content {
+    background: white; padding: 40px; border-radius: 5px; max-width: 800px; 
+    width: 90%; position: relative; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 30px;
+}
+.close-btn { position: absolute; top: 10px; right: 20px; font-size: 30px; cursor: pointer; color: #555; }
+.hidden { display: none !important; }
+
+
+/* --- MEDIA QUERIES --- */
+@media (max-width: 1024px) {
+    .hero-headline { font-size: 3rem; }
+}
+
+@media (max-width: 768px) {
+    .main-nav { display: none; }
+    .mobile-menu-btn { display: block; }
+    .hero-section { height: 60vh; }
+    .hero-headline { font-size: 2.5rem; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+}

@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Shop premium men's clothing, shoes, and accessories. Discover the latest luxury fashion collections.">
+    <title>Men's Collections | Clothing, Shoes & Accessories</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- GLOBAL RESET & TYPOGRAPHY --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            color: #333; 
+            line-height: 1.5; 
+            background-color: white; 
+        }
+        a { text-decoration: none; color: inherit; transition: color 0.2s; }
+        .content-container { max-width: 1400px; margin: 0 auto; padding: 0 3%; }
+        h1, h2, h3 { color: #111; font-weight: 700; }
+        .section-heading { 
+            font-size: 2.2rem;
+            text-align: center; 
+            margin-bottom: 50px;
+            font-weight: 700;
+            text-transform: uppercase; 
+            letter-spacing: 1px;
+        }
+
+        /* --- CTA STYLES (High Contrast) --- */
+        .cta-primary {
+            background-color: #111; color: white; border: none; padding: 12px 30px; font-size: 1rem; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; transition: background-color 0.2s; display: inline-block;
+        }
+        .cta-primary:hover { background-color: #555; }
+        .cta-tertiary { 
+            background-color: white; color: #111; padding: 8px 15px; font-weight: 600; border-radius: 3px; transition: background-color 0.2s;
+            position: absolute; bottom: 20px; left: 20px; z-index: 10;
+        }
+        .cta-tertiary:hover { background-color: #eee; }
+        .final-cta-container { text-align: center; padding: 40px 0 60px; }
+
+        /* --- HEADER & ANNOUNCEMENT --- */
+        #announcement-bar { background-color: #333; color: white; text-align: center; padding: 8px 0; font-size: 0.8rem; position: sticky; top: 0; z-index: 60; }
+        .main-header { display: flex; justify-content: space-between; align-items: center; padding: 15px 3%; border-bottom: 1px solid #eee; background-color: white; position: sticky; top: 33px; z-index: 50; }
+        .logo { font-size: 2rem; font-weight: 900; }
+        .nav-list { list-style: none; display: flex; gap: 30px; }
+        .nav-item a { font-weight: 500; text-transform: uppercase; font-size: 0.85rem; padding: 5px 0; }
+        .nav-item a:hover { color: #666; }
+        .active-page-link a { font-weight: 700 !important; color: #111; border-bottom: 2px solid #111; }
+        .utility-icons { display: flex; align-items: center; }
+        .utility-icons a, .utility-icons button { color: #333; margin-left: 15px; font-size: 1.2rem; cursor: pointer; border: none; background: none; }
+        .utility-icons a:hover, .utility-icons button:hover { color: #666; }
+        .mobile-menu-btn { display: none; }
+
+        /* --- HERO SECTION --- */
+        .hero-section { position: relative; height: 90vh; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        .hero-bg-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+        .hero-content { 
+            position: relative; z-index: 10; color: white; 
+            background: rgba(0, 0, 0, 0.5);
+            padding: 40px 60px;
+            border-radius: 8px; 
+            text-align: center; 
+        }
+        .hero-headline { font-size: 4.5rem; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 3px; font-weight: 900;}
+        .hero-subheadline { font-size: 1.4rem; margin-bottom: 40px; font-weight: 300; }
+
+        /* --- CATEGORY GRID --- */
+        .category-showcase-section { padding: 80px 3%; }
+        .category-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; } 
+        .category-card { 
+            height: 500px; position: relative; overflow: hidden; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start;
+            padding: 30px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .category-card:hover { transform: translateY(-8px); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); }
+        .category-card::after { 
+            content: ''; 
+            position: absolute; 
+            top: 0; left: 0; width: 100%; height: 100%; 
+            z-index: 5; 
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0)); 
+            transition: background 0.3s ease;
+        }
+        .category-card:hover::after { background: linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.2)); }
+        .category-title { font-size: 2.2rem; color: white; position: relative; z-index: 10; margin-bottom: 10px; font-weight: 700; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); }
+        .category-bg-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; transition: transform 0.8s ease; }
+        .category-card:hover .category-bg-img { transform: scale(1.05); }
+        
+        /* --- PRODUCT CAROUSEL --- */
+        .product-carousel-section { padding: 60px 3%; }
+        .product-carousel { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 0 30px 0; gap: 25px; }
+        .product-carousel::-webkit-scrollbar { height: 8px; }
+        .product-carousel::-webkit-scrollbar-track { background: #f1f1f1; }
+        .product-carousel::-webkit-scrollbar-thumb { background: #888; border-radius: 4px; }
+        .product-carousel::-webkit-scrollbar-thumb:hover { background: #555; }
+        .product-card { 
+            flex: 0 0 300px;
+            text-align: left;
+            transition: box-shadow 0.3s;
+            border-radius: 4px;
+            overflow: hidden;
+            scroll-snap-align: start;
+        }
+        .product-image-wrapper { position: relative; overflow: hidden; margin-bottom: 10px; background: #f9f9f9; cursor: pointer; }
+        .product-image { width: 100%; height: 400px; object-fit: cover; transition: transform 0.3s; }
+        .product-image-wrapper:hover .product-image { transform: scale(1.05); }
+        
+        .product-brand { font-size: 0.8rem; color: #555; text-transform: uppercase; margin-top: 5px; }
+        .product-title { font-size: 1.1rem; margin: 2px 0 8px 0; font-weight: 500; }
+        .product-price { font-weight: 700; font-size: 1.2rem; color: #111; margin-bottom: 10px; }
+        .add-to-cart-btn {
+            background-color: #111; color: white; border: none; padding: 10px 20px; font-size: 0.9rem; font-weight: 600;
+            text-transform: uppercase; cursor: pointer; transition: background-color 0.2s; width: 100%;
+        }
+        .add-to-cart-btn:hover { background-color: #555; }
+        
+        /* --- STYLE GUIDE / UGC --- */
+        .ugc-section { padding: 80px 3%; background-color: #f7f7f7; }
+        .ugc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+        .ugc-item { position: relative; overflow: hidden; aspect-ratio: 1 / 1; border-radius: 8px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); cursor: pointer; }
+        .ugc-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .ugc-overlay { 
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(0, 0, 0, 0.65); 
+            display: flex; flex-direction: column; justify-content: center; align-items: center; 
+            opacity: 0; transition: opacity 0.3s; 
+            color: white;
+            padding: 20px;
+        }
+        .ugc-item:hover .ugc-overlay { opacity: 1; }
+        .ugc-username { font-size: 1.2rem; font-weight: 600; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px; }
+        .shop-look-btn { 
+            background: white; color: #111; padding: 10px 25px; border-radius: 5px; 
+            font-weight: 600; cursor: pointer; transition: background 0.3s; border: none;
+        }
+        .shop-look-btn:hover { background: #eee; }
+
+        /* --- FOOTER --- */
+        .main-footer { background-color: #111; color: white; padding: 40px 0; }
+        .main-footer .content-container { text-align: center; font-size: 0.9rem; color: #ccc; }
+
+        /* --- MODAL --- */
+        .modal-backdrop { 
+            display: none; 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background-color: rgba(0, 0, 0, 0.8); 
+            z-index: 1000; 
+            justify-content: center; 
+            align-items: center; 
+        }
+        .modal-content { 
+            background: white; 
+            padding: 40px; 
+            border-radius: 5px; 
+            max-width: 600px; 
+            width: 90%; 
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.2s;
+        }
+        .close-btn:hover { color: #111; }
+        .modal-product-image {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .modal-product-title {
+            font-size: 1.8rem;
+            margin: 15px 0;
+        }
+        .modal-product-brand {
+            font-size: 1rem;
+            color: #666;
+            text-transform: uppercase;
+        }
+        .modal-product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 15px 0;
+        }
+        .modal-product-description {
+            line-height: 1.7;
+            margin: 15px 0;
+            color: #555;
+        }
+        .modal-add-to-cart {
+            width: 100%;
+            margin-top: 20px;
+        }
+        .mobile-nav-brand {
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        .hidden { display: none !important; }
+
+        /* Mobile Navigation */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 300px;
+            height: 100vh;
+            background: white;
+            z-index: 100;
+            transition: right 0.3s ease;
+            box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+        .mobile-nav.active {
+            right: 0;
+        }
+        .mobile-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        .mobile-nav-close {
+            font-size: 1.5rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        .mobile-nav-list {
+            list-style: none;
+        }
+        .mobile-nav-list li {
+            margin-bottom: 20px;
+        }
+        .mobile-nav-list a {
+            font-size: 1.1rem;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        /* --- MEDIA QUERIES --- */
+        @media (max-width: 900px) {
+            .hero-headline { font-size: 3rem; }
+            .category-grid { grid-template-columns: 1fr; }
+            .category-card { height: 350px; }
+            .ugc-grid { grid-template-columns: 1fr; }
+            .product-carousel .product-card { flex: 0 0 250px; }
+            .nav-list { display: none; }
+            .mobile-menu-btn { display: block; }
+        }
+        @media (max-width: 500px) {
+            .hero-headline { font-size: 2rem; letter-spacing: 1px; }
+            .hero-subheadline { font-size: 1rem; }
+            .hero-content { padding: 20px 30px; }
+            .section-heading { font-size: 1.5rem; margin-bottom: 30px; }
+            .main-header { top: 26px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="announcement-bar">
+        <p>MEN'S FALL/WINTER EDIT NOW LIVE | FREE SHIPPING OVER $200</p>
+    </div>
+
+    <header class="main-header">
+        <a href="index.html" class="logo" aria-label="Luxury Retail Home">LUXURY.</a>
+        
+        <nav class="main-nav" id="main-nav-desktop" aria-label="Main Navigation">
+            <ul class="nav-list">
+                <li class="nav-item"><a href="#womens">Womens</a></li>
+                <li class="nav-item active-page-link"><a href="#mens" aria-current="page">Mens</a></li>
+                <li class="nav-item"><a href="#sale">Sale</a></li>
+            </ul>
+        </nav>
+        <div class="utility-icons">
+            <a href="#search" class="icon-btn search-btn" aria-label="Search">🔍</a>
+            <a href="#account" class="icon-btn account-btn" aria-label="Account">👤</a>
+            <a href="#cart" class="icon-btn cart-btn" aria-label="Shopping Cart">🛒</a>
+            <button class="mobile-menu-btn" aria-label="Toggle Navigation">☰</button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+        <div class="mobile-nav-header">
+            <span class="mobile-nav-brand">MENU</span>
+            <button class="mobile-nav-close" aria-label="Close Menu">✕</button>
+        </div>
+        <ul class="mobile-nav-list">
+            <li><a href="#womens">Womens</a></li>
+            <li><a href="#mens">Mens</a></li>
+            <li><a href="#sale">Sale</a></li>
+            <li><a href="#search">Search</a></li>
+            <li><a href="#account">Account</a></li>
+            <li><a href="#cart">Cart</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="hero-section" id="mens-hero-banner">
+            <img src="https://images.unsplash.com/photo-1620012275662-f286b245a4a5?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Male model in stylish dark coat" class="hero-bg-img">
+            
+            <div class="hero-content">
+                <h1 class="hero-headline">THE MODERN MAN.</h1>
+                <p class="hero-subheadline">Precision Tailoring & Enduring Style.</p>
+                <a href="#new-arrivals" class="cta-primary">Shop The New Edit</a>
+            </div>
+        </section>
+
+        <section class="category-showcase-section content-container">
+            <h2 class="section-heading">Shop Men's By Category</h2>
+            <div class="category-grid">
+                
+                <a href="#clothing" class="category-card" aria-label="Shop Men's Clothing">
+                    <img src="https://images.unsplash.com/photo-1596759174528-971c26f041ee?q=80&w=2574&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Men's fashion clothing" class="category-bg-img">
+                    <h3 class="category-title">CLOTHING</h3>
+                    <span class="cta-tertiary">Jackets, Shirts & More</span>
+                </a>
+                
+                <a href="#shoes" class="category-card" aria-label="Shop Men's Shoes">
+                    <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Men's designer shoes" class="category-bg-img">
+                    <h3 class="category-title">SHOES</h3>
+                    <span class="cta-tertiary">Sneakers & Boots</span>
+                </a>
+                
+                <a href="#accessories" class="category-card" aria-label="Shop Men's Accessories">
+                    <img src="https://images.unsplash.com/photo-1548028739-9d62d385626a?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Men's accessories" class="category-bg-img">
+                    <h3 class="category-title">ACCESSORIES</h3>
+                    <span class="cta-tertiary">Watches, Bags & Wallets</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="product-carousel-section content-container" id="new-arrivals">
+            <h2 class="section-heading">Men's New Arrivals</h2>
+            <div class="product-carousel" id="mens-new-arrivals">
+                <article class="product-card" data-product-id="M001">
+                    <div class="product-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1596752042297-b0404419910d?q=80&w=2574&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Men's Slim Fit Wool Coat" class="product-image">
+                    </div>
+                    <p class="product-brand">Balmain</p>
+                    <h3 class="product-title">Slim Fit Wool Coat</h3>
+                    <p class="product-price">$899.00</p>
+                    <button class="add-to-cart-btn" aria-label="Add Slim Fit Wool Coat to Cart">Add to Cart</button>
+                </article>
+                 <article class="product-card" data-product-id="M002">
+                    <div class="product-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1523190805178-9e564552431d?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Gucci Ace Embroidered Sneakers" class="product-image">
+                    </div>
+                    <p class="product-brand">Gucci</p>
+                    <h3 class="product-title">Ace Embroidered Sneaker</h3>
+                    <p class="product-price">$750.00</p>
+                    <button class="add-to-cart-btn" aria-label="Add Ace Embroidered Sneaker to Cart">Add to Cart</button>
+                </article>
+                 <article class="product-card" data-product-id="M003">
+                    <div class="product-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1532453664326-fa44f7ed9319?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Rolex Submariner Date Watch" class="product-image">
+                    </div>
+                    <p class="product-brand">Rolex</p>
+                    <h3 class="product-title">Submariner Date Watch</h3>
+                    <p class="product-price">$12,000.00</p>
+                    <button class="add-to-cart-btn" aria-label="Add Submariner Date Watch to Cart">Add to Cart</button>
+                </article>
+                <article class="product-card" data-product-id="M004">
+                    <div class="product-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1588667357416-8a719c8d33d9?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Prada Logo Cotton T-Shirt" class="product-image">
+                    </div>
+                    <p class="product-brand">Prada</p>
+                    <h3 class="product-title">Logo Cotton T-Shirt</h3>
+                    <p class="product-price">$490.00</p>
+                    <button class="add-to-cart-btn" aria-label="Add Logo Cotton T-Shirt to Cart">Add to Cart</button>
+                </article>
+                <article class="product-card" data-product-id="M005">
+                    <div class="product-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1560769629-9f6b986878b4?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Louis Vuitton Keepall Bandoulière 50" class="product-image">
+                    </div>
+                    <p class="product-brand">Louis Vuitton</p>
+                    <h3 class="product-title">Keepall Bandoulière 50</h3>
+                    <p class="product-price">$2,300.00</p>
+                    <button class="add-to-cart-btn" aria-label="Add Keepall Bandoulière 50 to Cart">Add to Cart</button>
+                </article>
+            </div>
+        </section>
+
+        <section class="ugc-section content-container">
+            <h2 class="section-heading">Men's Style Guide</h2>
+            <div class="ugc-grid">
+                
+                <div class="ugc-item" data-look-id="L001">
+                    <img src="https://images.unsplash.com/photo-1507620359781-8079a40e1b12?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Men's Casual Work Outfit" class="ugc-photo">
+                    <div class="ugc-overlay">
+                        <p class="ugc-username">#OfficeElevated</p>
+                        <button class="shop-look-btn" data-look="L001" aria-label="Shop Office Elevated Look">Shop This Look</button>
+                    </div>
+                </div>
+
+                <div class="ugc-item" data-look-id="L002">
+                    <img src="https://images.unsplash.com/photo-1549427021-3e0e7a25032c?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Men's Weekend Denim Look" class="ugc-photo">
+                    <div class="ugc-overlay">
+                        <p class="ugc-username">#WeekendEssentials</p>
+                        <button class="shop-look-btn" data-look="L002" aria-label="Shop Weekend Essentials Look">Shop This Look</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <div class="final-cta-container">
+            <a href="#collections" class="cta-primary">Browse All Men's Collections</a>
+        </div>
+    </main>
+    
+    <footer class="main-footer">
+        <div class="content-container">
+            <p>&copy; 2025 LUXURY RETAIL. | All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div id="quickViewModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-content">
+            <button class="close-btn" aria-label="Close Modal">&times;</button>
+            <h3 id="modal-title" class="modal-product-title">Product Quick View</h3>
+            <p class="modal-product-brand" id="modal-brand"></p>
+            <img class="modal-product-image" id="modal-image" alt="" />
+            <p class="modal-product-price" id="modal-price"></p>
+            <p class="modal-product-description" id="modal-description">Premium quality crafted with attention to detail. Available in multiple sizes and colors.</p>
+            <button class="cta-primary modal-add-to-cart">Add to Cart</button>
+        </div>
+    </div>
+
+    <script>
+        const productData = {
+            'M001': {
+                brand: 'Balmain',
+                title: 'Slim Fit Wool Coat',
+                price: '$899.00',
+                image: 'https://images.unsplash.com/photo-1596752042297-b0404419910d?q=80&w=2574&auto=format&fit=crop&ixlib=rb-4.0.3',
+                description: 'Luxurious wool coat with a slim fit silhouette. Features premium Italian wool construction and classic tailoring details.'
+            },
+            'M002': {
+                brand: 'Gucci',
+                title: 'Ace Embroidered Sneaker',
+                price: '$750.00',
+                image: 'https://images.unsplash.com/photo-1523190805178-9e564552431d?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3',
+                description: 'Iconic white leather sneakers with signature embroidered details. Crafted in Italy with the finest materials.'
+            },
+            'M003': {
+                brand: 'Rolex',
+                title: 'Submariner Date Watch',
+                price: '$12,000.00',
+                image: 'https://images.unsplash.com/photo-1532453664326-fa44f7ed9319?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3',
+                description: 'Legendary dive watch with date function. Water-resistant to 300m with automatic movement and distinctive design.'
+            },
+            'M004': {
+                brand: 'Prada',
+                title: 'Logo Cotton T-Shirt',
+                price: '$490.00',
+                image: 'https://images.unsplash.com/photo-1588667357416-8a719c8d33d9?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3',
+                description: 'Essential cotton t-shirt featuring the iconic Prada logo. Made from premium cotton with a comfortable regular fit.'
+            },
+            'M005': {
+                brand: 'Louis Vuitton',
+                title: 'Keepall Bandoulière 50',
+                price: '$2,300.00',
+                image: 'https://images.unsplash.com/photo-1560769629-9f6b986878b4?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3',
+                description: 'Classic travel bag in iconic monogram canvas. Spacious interior with leather trim and adjustable strap for versatile carry.'
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // --- 1. QUICK VIEW MODAL LOGIC ---
+            const modal = document.getElementById('quickViewModal');
+            const closeBtn = modal.querySelector('.close-btn');
+            const productImageWrappers = document.querySelectorAll('.product-image-wrapper');
+            const addToCartBtns = document.querySelectorAll('.add-to-cart-btn');
+
+            function openModal(productId) {
+                const product = productData[productId];
+                if (product) {
+                    document.getElementById('modal-title').textContent = product.title;
+                    document.getElementById('modal-brand').textContent = product.brand;
+                    document.getElementById('modal-price').textContent = product.price;
+                    document.getElementById('modal-description').textContent = product.description;
+                    const modalImg = document.getElementById('modal-image');
+                    modalImg.src = product.image;
+                    modalImg.alt = product.title;
+                }
+                
+                modal.classList.remove('hidden');
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden'; 
+            }
+
+            function closeModal() {
+                modal.style.display = 'none';
+                modal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }
+
+            // Open modal when clicking product image
+            productImageWrappers.forEach(wrapper => {
+                wrapper.addEventListener('click', (e) => {
+                    const productCard = e.currentTarget.closest('.product-card');
+                    if (productCard) {
+                        const productId = productCard.getAttribute('data-product-id');
+                        openModal(productId);
+                    }
+                });
+            });
+
+            // Open modal when clicking add to cart
+            addToCartBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const productCard = e.currentTarget.closest('.product-card');
+                    if (productCard) {
+                        const productId = productCard.getAttribute('data-product-id');
+                        openModal(productId);
+                    }
+                });
+            });
+
+            closeBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+
+            // --- 2. SHOP THE LOOK LOGIC ---
+            const shopLookButtons = document.querySelectorAll('.shop-look-btn');
+            shopLookButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    const lookId = this.getAttribute('data-look');
+                    e.preventDefault();
+                    alert('Redirecting to full outfit page for Look ID: ' + lookId);
+                });
+            });
+
+            // --- 3. MOBILE MENU ---
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const mobileNav = document.getElementById('mobile-nav');
+            const mobileNavClose = document.querySelector('.mobile-nav-close');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileNav.style.display = 'block';
+                setTimeout(() => {
+                    mobileNav.classList.add('active');
+                }, 10);
+            });
+
+            mobileNavClose.addEventListener('click', () => {
+                mobileNav.classList.remove('active');
+                setTimeout(() => {
+                    mobileNav.style.display = 'none';
+                }, 300);
+            });
+
+            // Close mobile menu when clicking a link
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-list a');
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileNav.classList.remove('active');
+                    setTimeout(() => {
+                        mobileNav.style.display = 'none';
+                    }, 300);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

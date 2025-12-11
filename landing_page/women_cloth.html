@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Women's Collections | Apparel, Footwear & Accessories</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- COPY OF ALL CSS FROM MEN'S PAGE IS INCLUDED HERE FOR STANDALONE VIEW --- */
+        /* --- GLOBAL RESET & TYPOGRAPHY --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; color: #333; line-height: 1.5; background-color: white; }
+        a { text-decoration: none; color: inherit; transition: color 0.2s; }
+        .content-container { max-width: 1400px; margin: 0 auto; padding: 0 3%; }
+        h1, h2, h3 { color: #111; font-weight: 700; }
+        .section-heading { font-size: 2.2rem; text-align: center; margin-bottom: 50px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* --- CTA STYLES --- */
+        .cta-primary { background-color: #111; color: white; border: none; padding: 12px 30px; font-size: 1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; transition: background-color 0.2s; display: inline-block; }
+        .cta-primary:hover { background-color: #555; }
+        .cta-tertiary { background-color: white; color: #111; padding: 8px 15px; font-weight: 600; border-radius: 3px; transition: background-color 0.2s; }
+        .cta-tertiary:hover { background-color: #eee; }
+        .final-cta-container { text-align: center; padding: 40px 0 60px; }
+
+        /* --- HEADER & ANNOUNCEMENT --- */
+        #announcement-bar { background-color: #333; color: white; text-align: center; padding: 8px 0; font-size: 0.8rem; position: sticky; top: 0; z-index: 60; }
+        .main-header { display: flex; justify-content: space-between; align-items: center; padding: 15px 3%; border-bottom: 1px solid #eee; background-color: white; }
+        .logo { font-size: 2rem; font-weight: 900; }
+        .nav-list { list-style: none; display: flex; gap: 30px; }
+        .nav-item a { font-weight: 500; text-transform: uppercase; font-size: 0.85rem; padding: 5px 0; }
+        .active-page-link a { font-weight: 700 !important; color: #111; }
+        .utility-icons a, .utility-icons button { color: #333; margin-left: 15px; font-size: 1.2rem; cursor: pointer; border: none; background: none; }
+
+        /* --- HERO SECTION --- */
+        .hero-section { position: relative; height: 90vh; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        .hero-bg-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+        .hero-content { position: relative; z-index: 10; color: white; background: rgba(0, 0, 0, 0.5); padding: 40px 60px; border-radius: 8px; text-align: center; }
+        .hero-headline { font-size: 4.5rem; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 3px; font-weight: 900;}
+        .hero-subheadline { font-size: 1.4rem; margin-bottom: 40px; font-weight: 300; }
+
+        /* --- CATEGORY GRID (Clean, equal divisions) --- */
+        .category-showcase-section { padding: 80px 3%; }
+        .category-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; } 
+        .category-card { height: 500px; position: relative; overflow: hidden; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); }
+        .category-card:hover { transform: translateY(-8px); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); }
+        .category-card::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 5; background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0)); transition: background 0.3s ease; }
+        .category-card:hover::after { background: linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.2)); }
+        .category-title { font-size: 2.2rem; color: white; position: relative; z-index: 10; margin-bottom: 10px; font-weight: 700; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); }
+        .category-bg-img { position: absolute; width: 100%; height: 100%; object-fit: cover; z-index: 1; transition: transform 0.8s ease; }
+        .category-card:hover .category-bg-img { transform: scale(1.05); }
+        
+        /* --- PRODUCT CAROUSEL --- */
+        .product-carousel-section { padding: 60px 3%; }
+        .product-carousel { display: flex; overflow-x: scroll; scroll-snap-type: x mandatory; padding: 0 0 30px 0; gap: 25px; }
+        .product-carousel::-webkit-scrollbar { display: none; }
+        .product-card { flex: 0 0 300px; text-align: left; transition: box-shadow 0.3s; border-radius: 4px; overflow: hidden; }
+        .product-image-wrapper { position: relative; overflow: hidden; margin-bottom: 10px; background: #f9f9f9; cursor: pointer; }
+        .product-image { width: 100%; height: 400px; object-fit: cover; } 
+        .product-brand { font-size: 0.8rem; color: #555; text-transform: uppercase; margin-top: 5px; }
+        .product-title { font-size: 1.1rem; margin: 2px 0 8px 0; font-weight: 500; }
+        .product-price { font-weight: 700; font-size: 1.2rem; color: #111; }
+        .add-to-cart-btn { background: #111; color: white; width: 100%; padding: 10px 0; margin-top: 10px; border: none; cursor: pointer; opacity: 0; transition: opacity 0.3s; }
+        .product-card:hover .add-to-cart-btn { opacity: 1; }
+        
+        /* --- STYLE GUIDE / UGC --- */
+        .ugc-section { padding: 80px 3%; background-color: #f7f7f7; }
+        .ugc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+        .ugc-item { position: relative; overflow: hidden; aspect-ratio: 1 / 1; border-radius: 8px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); }
+        .ugc-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .ugc-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.65); display: flex; flex-direction: column; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s; color: white; padding: 20px; }
+        .ugc-item:hover .ugc-overlay { opacity: 1; }
+
+        /* --- FOOTER --- */
+        .main-footer { background-color: #111; color: white; padding: 40px 0; }
+        .main-footer .content-container { text-align: center; font-size: 0.9rem; color: #ccc; }
+
+        /* --- MODAL --- */
+        .modal-backdrop { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.8); z-index: 1000; justify-content: center; align-items: center; }
+        .modal-content { background: white; padding: 40px; border-radius: 5px; max-width: 600px; width: 90%; position: relative; }
+        .hidden { display: none !important; }
+
+        /* --- MEDIA QUERIES --- */
+        @media (max-width: 900px) {
+            .hero-headline { font-size: 3rem; }
+            .category-grid { grid-template-columns: 1fr; }
+            .category-card { height: 350px; }
+            .ugc-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="announcement-bar">
+        <p>NEW SPRING EDIT NOW LIVE | FREE RETURNS ON ALL APPAREL</p>
+    </div>
+
+    <header class="main-header">
+        <a href="index.html" class="logo">LUXURY.</a>
+        
+        <nav class="main-nav" id="main-nav-desktop">
+            <ul class="nav-list">
+                <li class="nav-item active-page-link"><a href="#">Womens</a></li>
+                <li class="nav-item"><a href="men_cloth.html">Mens</a></li>
+                <li class="nav-item"><a href="#">Sale</a></li>
+            </ul>
+        </nav>
+        <div class="utility-icons">
+            <a href="#" class="icon-btn search-btn">🔍</a>
+            <a href="#" class="icon-btn cart-btn">🛒</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section" id="womens-hero-banner">
+            <img src="https://images.unsplash.com/photo-1549487920-00ac56eb91d9?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Female model in high-fashion outerwear" class="hero-bg-img">
+            
+            <div class="hero-content">
+                <h1 class="hero-headline">THE NEW FEMININE.</h1>
+                <p class="hero-subheadline">Luxury Fabrics & Modern Silhouette.</p>
+                <a href="#" class="cta-primary">Discover The Spring Edit</a>
+            </div>
+        </section>
+
+        <section class="category-showcase-section content-container">
+            <h2 class="section-heading">Shop Women's By Category</h2>
+            <div class="category-grid">
+                
+                <a href="#" class="category-card">
+                    <img src="https://images.unsplash.com/photo-1551877661-8b01e3a6a9b4?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Women's apparel section" class="category-bg-img">
+                    <h3 class="category-title">APPAREL</h3>
+                    <span class="cta-tertiary">Dresses, Knitwear & More</span>
+                </a>
+                
+                <a href="#" class="category-card">
+                    <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Women's designer footwear" class="category-bg-img">
+                    <h3 class="category-title">FOOTWEAR</h3>
+                    <span class="cta-tertiary">Heels, Boots & Flats</span>
+                </a>
+                
+                <a href="#" class="category-card">
+                    <img src="https://images.unsplash.com/photo-1555529712-4e4b5d27d722?q=80&w=2574&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Women's handbags and jewelry" class="category-bg-img">
+                    <h3 class="category-title">HANDBAGS & JEWELRY</h3>
+                    <span class="cta-tertiary">Signature Pieces</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="product-carousel-section content-container">
+            <h2 class="section-heading">Women's New Arrivals</h2>
+            <div class="product-carousel" id="womens-new-arrivals">
+                <div class="product-card" data-product-id="W001">
+                    <div class="product-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1614798604724-41d667c29370?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Women's Silk Dress" class="product-image">
+                    </div>
+                    <p class="product-brand">Celine</p>
+                    <h3 class="product-title">Silk Slip Dress</h3>
+                    <p class="product-price">$1,100.00</p>
+                    <button class="add-to-cart-btn">Add to Cart</button>
+                </div>
+                 <div class="product-card" data-product-id="W002">
+                    <div class="product-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1534653299723-5e7e0161483a?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Women's Heels" class="product-image">
+                    </div>
+                    <p class="product-brand">Jimmy Choo</p>
+                    <h3 class="product-title">Crystal Pointed Heels</h3>
+                    <p class="product-price">$980.00</p>
+                    <button class="add-to-cart-btn">Add to Cart</button>
+                </div>
+                 <div class="product-card" data-product-id="W003">
+                    <div class="product-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1518057916578-1a5293427389?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Women's Blazer" class="product-image">
+                    </div>
+                    <p class="product-brand">The Row</p>
+                    <h3 class="product-title">Oversized Wool Blazer</h3>
+                    <p class="product-price">$2,100.00</p>
+                    <button class="add-to-cart-btn">Add to Cart</button>
+                </div>
+                <div class="product-card" data-product-id="W004">
+                    <div class="product-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1547949003-9792a18a2601?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Women's Handbag" class="product-image">
+                    </div>
+                    <p class="product-brand">Hermès</p>
+                    <h3 class="product-title">Kelly 25 Handbag</h3>
+                    <p class="product-price">$30,000.00</p>
+                    <button class="add-to-cart-btn">Add to Cart</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="ugc-section content-container">
+            <h2 class="section-heading">Women's Style Lookbook</h2>
+            <div class="ugc-grid">
+                
+                <div class="ugc-item" data-product-id="L003">
+                    <img src="https://images.unsplash.com/photo-1534062145892-9694e5e7836b?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Woman in Chic Tailored Separates" class="ugc-photo">
+                    <div class="ugc-overlay">
+                        <p class="ugc-username">#TailoredChic</p>
+                        <button class="shop-look-btn" data-product="L003">Shop This Look</button>
+                    </div>
+                </div>
+
+                <div class="ugc-item" data-product-id="L004">
+                    <img src="https://images.unsplash.com/photo-1534800885135-2637207c433c?q=80&w=2574&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Woman in flowing evening wear" class="ugc-photo">
+                    <div class="ugc-overlay">
+                        <p class="ugc-username">#EveningElegance</p>
+                        <button class="shop-look-btn" data-product="L004">Shop This Look</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <div class="final-cta-container">
+            <a href="#" class="cta-primary">Browse All Women's Collections</a>
+        </div>
+    </main>
+    
+    <footer class="main-footer">
+        <div class="content-container">
+            &copy; 2025 LUXURY RETAIL. | All Rights Reserved.
+        </div>
+    </footer>
+
+    <div id="quickViewModal" class="modal-backdrop hidden">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3>Product Quick View</h3>
+            <p>Details for product will appear here.</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // --- 1. QUICK VIEW MODAL LOGIC ---
+            const quickViewBtns = document.querySelectorAll('.add-to-cart-btn, .product-image-wrapper');
+            const modal = document.getElementById('quickViewModal');
+            const closeBtn = modal.querySelector('.close-btn');
+
+            function openModal(productId) {
+                console.log(`Fetching product details for: ${productId}`);
+                modal.classList.remove('hidden');
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden'; 
+            }
+
+            function closeModal() {
+                modal.style.display = 'none';
+                modal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }
+
+            quickViewBtns.forEach(element => {
+                element.addEventListener('click', (e) => {
+                    const productCard = e.currentTarget.closest('.product-card');
+                    if (productCard) {
+                        e.preventDefault(); 
+                        const productId = productCard.getAttribute('data-product-id');
+                        openModal(productId);
+                    }
+                });
+            });
+
+            closeBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+
+            // --- 2. SHOP THE LOOK LOGIC ---
+            const shopLookButtons = document.querySelectorAll('.shop-look-btn');
+            shopLookButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    const lookId = this.getAttribute('data-product');
+                    e.preventDefault();
+                    alert(`Redirecting to full outfit page for Look ID: ${lookId}`);
+                });
+            });
+
+            // --- 3. MOBILE MENU (Placeholder) ---
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            mobileMenuBtn.addEventListener('click', () => {
+                alert("Mobile menu toggled! Implement full mobile navigation styles in CSS.");
+            });
+        });
+    </script>
+</body>
+</html>
